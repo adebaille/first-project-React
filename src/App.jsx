@@ -1,4 +1,11 @@
-import CountryCard from './components/CountryCard'
+import CountryCard from './components/CountryCard';
+import Header from './components/Header';
+import { useState } from 'react';
+
+
+export default function App() { 
+  
+  const [isDarkMode, setIsDarkMode] = useState(false);
 
 const countries = [
       {
@@ -21,18 +28,29 @@ const countries = [
       }
 ];
 
-export default function App() {
   return (
     <>
-    <div className="flex flex-row items-center gap-6 p-4">
-      {countries.map((country) =>(
-      <CountryCard
-          key={country.name}
-          name={country.name}
-          flag={country.flag}
-          population={country.population}
-          region={country.region}
-        />))}
+    <div className={`min-h-screen ${isDarkMode ? "bg-gray-900" : "bg-gray-100" }`}>
+      <Header
+        title="Country Explorer"
+        subtitle="Découvrez les pays du monde"
+        isDarkMode={isDarkMode}
+        setIsDarkMode={setIsDarkMode}
+      />
+      <main className="container mx-auto p-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {countries.map((country) => (
+            <CountryCard
+              key={ country.name }
+              name={ country.name }
+              flag={ country.flag }
+              population={ country.population }
+              region={ country.region }
+              isDarkMode={ isDarkMode }
+            />
+          ))}
+        </div>
+      </main>
     </div>
     </>
   )
